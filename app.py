@@ -17,15 +17,11 @@ def make_file_if_missing():
 
 # reads all favs from json
 def read_favorites():
-    make_file_if_missing()
-
-    with open(FAVORITES_FILE, "r") as file:
-        try:
-            favorites = json.load(file)
-        except json.JSONDecodeError:
-            favorites = []
-
-    return favorites
+    try:
+       with open(FAVORITES_FILE, "r") as file:
+           return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
 
 
 # save all favs back to json
